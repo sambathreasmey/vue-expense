@@ -3,7 +3,7 @@ import { ref } from 'vue';
 import { authService } from '@/services/authService';
 import BaseInput from '@/components/ui/BaseInput.vue';
 
-const email = ref('');
+const username = ref('');
 const password = ref('');
 const loading = ref(false);
 const error = ref<string | null>(null);
@@ -13,7 +13,7 @@ const handleLogin = async () => {
   error.value = null;
 
   try {
-    const { code, message, data } = await authService.login(email.value, password.value);
+    const { code, message, data } = await authService.login(username.value, password.value);
     if (code != 200) {
         error.value = message;
         return;
@@ -37,7 +37,7 @@ const handleLogin = async () => {
 
       <BaseInput 
         label="Username" 
-        v-model="email" 
+        v-model="username" 
         type="text" 
       />
       
